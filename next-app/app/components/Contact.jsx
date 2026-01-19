@@ -1,7 +1,7 @@
 export default function Contact(){
     return(
-        <section className="contact">
-            <h2>Contact</h2>
+        <section className="contact" id="contact">
+            <h2 >Contact</h2>
             <p>Interested in working together or have a question?
                  Feel free to reach out.
             </p>

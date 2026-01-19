@@ -1,57 +1,79 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f9f9fb;
-  --background-soft: #ffffff;
-  --foreground: #18181b;
-  --foreground-muted: #52525b;
-  --border: #e4e4e7;
-  --accent: #18181b;
-}
-
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0b0b0d;
-    --background-soft: #111114;
-    --foreground: #eaeaea;
-    --foreground-muted: #a1a1aa;
-    --border: #1f1f23;
-    --accent: #ffffff;
+    --background: #f3f3ef;
+    --background-soft: #ffffff;
+
+    --foreground: #1c1c1e;
+    --foreground-muted: #6b6b65;
+
+    --border: #e2e2dc;
+
+    --accent: #f5d76e;
+    --accent-strong: #e5a224;
+  }
+
+  html, body {
+    min-height: 100%;
+    color: var(--foreground);
+  }
+
+  body {
+    background: linear-gradient(
+      120deg,
+      var(--background),
+      #f6f4ee,
+      var(--background)
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 22s ease infinite;
+
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 }
-body {
-  background: var(--background);
-  color: var(--foreground);
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
+
+
+
+
+
+
 h1, h2, h3 {
   color: var(--foreground);
   letter-spacing: -0.02em;
 }
 
 p {
-  color: var(--foreground-muted);
+  color: var(--foreground);
   line-height: 1.6;
 }
 .project-card,
-.stack-list li,
-.contact,
-.hero {
+.stack-list li
+ {
   background: var(--background-soft);
   border: 1px solid var(--border);
+}
+.contact,
+.hero{
+  background: var(--background-soft);
+
+
 }
 
 .btn.primary {
   background: var(--accent);
-  color: #000;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn.primary {
-    color: #000;
-  }
 }
 
 .btn.secondary {
@@ -59,28 +81,27 @@ p {
   color: var(--foreground);
 }
 
-
-
 *{
   box-sizing: border-box;
 
 }
-body{
-  margin:0;
-  font-family: system-ui,sans-serif;
-}
+
+
+
 .nav{
   display: flex;
   gap: 16px;
   padding: 12px;
   flex-wrap: wrap;
+
 }
 .container{
   padding: 16px;
 }
 .navbar{
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px;
   padding: 12px 16px;
+
 }
 .nav-top{
   display: flex;
@@ -107,7 +128,7 @@ body{
 }
 .nav-links a{
   text-decoration: none;
-  color: #ddd;
+  color: var(--foreground-muted);
 }
 @media(min-width:786px){
   .menu-btn{
@@ -123,12 +144,24 @@ body{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+
+  }
+  .hero-text{
+  padding: 30px;
+  }
+  .contact{
+    padding: 30px;
   }
 
 }
 .nav-links a.active{
   font-weight: 600;
-  border-bottom: 2px solid white;
+
 }
 .page{
   padding: 16px;
@@ -141,13 +174,13 @@ body{
   flex-direction: column;
   gap: 20px;
 }
+
 .hero-title span{
   font-weight: 700;
 }
 .hero-subtitle{
   font-size: 1rem;
   max-width: 500px;
-  color: #666;
 }
 .hero-actions{
   display: flex;
@@ -159,14 +192,6 @@ body{
   border-radius: 6px;
   text-decoration: none;
   font-size: 0.95rem;
-}
-.btn.primary{
-  background: black;
-  color: white;
-}
-.btn.secondary{
-  border: 1px solid black;
-  color: white;
 }
 @media (min-width: 768px){
   .hero-title{
@@ -215,7 +240,6 @@ body{
 }
 .stack-list li{
   padding: 10px 12px;
-  border: 1px solid #ddd;
   border-radius: 6px;
   font-size: 0.9rem;
 }
@@ -232,7 +256,7 @@ body{
   gap: 20px;
 }
 .project-card{
-  border: 1px solid #ddd;
+  border: 1px ;
   border-radius: 8px;
   padding: 16px;
   display: flex;
@@ -255,7 +279,7 @@ body{
 .project-tech li{
   font-size: 0.85rem;
   padding: 4px 8px;
-  border: 1px solid #ccc;
+  border: 1px;
   border-radius: 4px;
 }
 .project-link{
@@ -273,6 +297,7 @@ body{
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding: 20px;
 }
 .contact p{
   max-width: 500px;
@@ -284,3 +309,38 @@ body{
   flex-wrap: wrap;
 
 }
+.hero-name{
+  transform:scale(1.4)
+}
+h1, h2, h3 {
+  color: var(--foreground);
+}
+.btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.btn.primary {
+  background: var(--accent);
+  font-weight: bold;
+}
+
+.btn.secondary {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+.project-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+.project-code{
+  color: var(--accent-strong);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+

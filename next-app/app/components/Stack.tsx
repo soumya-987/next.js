@@ -25,7 +25,14 @@ export default function Stack() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.05, ease: 'easeOut' }}
+            transition={{ ease: 'easeOut',duration:0.18}}
+            whileHover={{
+    y: -6,
+    boxShadow: "0 10px 30px rgba(229,162,36,0.35)",
+    backgroundColor: "rgba(245, 215, 110, 0.2)",
+    borderColor: "#e5a224",
+  }}
+
           >
             {skill}
           </motion.li>

@@ -8,9 +8,9 @@ export default function Hero(){
         animate={{opacity:1,y:0}}
         transition={{duration:0.6,ease:'easeOut'}}>
                    <section className="hero">
-            <div className='hero-text'>
+            <div className='hero-text' >
                 <h1 className="hero-title">
-                Hi, I'm <span>Soumya Jain</span>
+                Hi, I'm <span className='hero-name'>Soumya Jain</span>
                 </h1>
                 <p className="hero-subtitle">
                     Frontend Developer building responsive web experiences with Next.js

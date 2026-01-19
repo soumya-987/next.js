@@ -17,13 +17,13 @@ export default function Navbar(){
                     ☰
                 </button>
             </div>
-            <nav className={`nav-links ${open?'open':' '}`}>
-                <Link href="/" className={linkClass('/')} onClick={()=> setOpen(false)}>Home</Link>
-                <Link href="/about" className={linkClass('/about')} onClick={()=> setOpen(false)}>About</Link>
-                <Link href="/projects" className={linkClass('/projects')} onClick={() => setOpen(false)}>Projects</Link>
-                <Link href="/contact" className={linkClass('/contact')} onClick={() => setOpen(false)}>Contact</Link>
-
+            <nav className={`nav-links ${open ? 'open' : ''}`}>
+                <a href="#home" onClick={() => setOpen(false)}>Home</a>
+                <a href="#about" onClick={() => setOpen(false)}>About</a>
+                <a href="#projects" onClick={() => setOpen(false)}>Projects</a>
+                <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
             </nav>
+
         </header>
     );
 }
