@@ -1,6 +1,5 @@
 
 
-@layer base {
   :root {
     --background: #f3f3ef;
     --background-soft: #ffffff;
@@ -32,7 +31,7 @@
     margin: 0;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
-}
+
 @keyframes gradientMove {
   0% {
     background-position: 0% 50%;
